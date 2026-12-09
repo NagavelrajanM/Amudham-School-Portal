@@ -1,0 +1,903 @@
+;; ============================================================================
+;; AMUDHAM MATRIC. HR. SEC. SCHOOL
+;; TALLYPRIME - MULTI-PAGE SCHOOL PORTAL (LOGO + LARGE SIDE-BY-SIDE TITLE)
+;; ============================================================================
+
+;; 1. SCHOOL LOGO RESOURCE
+[Resource: SchoolLogoRes]
+    Source       : D:\TallyPrime\amudham_logo.bmp
+    ResourceType : Bmp
+
+
+;; 2. CUSTOM FONT STYLES
+[Style: AM Title Style]
+    Font   : Calibri
+    Height : 28
+    Bold   : Yes
+
+[Style: AM Sub Style]
+    Font   : Calibri
+    Height : 13
+    Bold   : Yes
+
+[Style: AM Section Style]
+    Font   : Calibri
+    Height : 12
+    Bold   : Yes
+
+[Style: AM Item Style]
+    Font   : Calibri
+    Height : 11
+    Bold   : Yes
+
+[Style: AM Table Header]
+    Font   : Calibri
+    Height : 11
+    Bold   : Yes
+
+[Style: AM Table Data]
+    Font   : Calibri
+    Height : 11
+    Bold   : No
+;; 3. ENTRY POINT: RIGHT-HAND BUTTON BAR (Right after F2 & F3)
+[#Menu: Gateway of Tally]
+    Add : Button : Btn Amudham Portal
+
+[Button: Btn Amudham Portal]
+    Title  : "Amudham School Portal"
+    Key    : F4
+    Action : Display : AMSchoolDashboard
+
+
+;; 4. REUSABLE TOP HEADER (LEFT LOGO + RIGHT LARGE TITLE ON ALL PAGES)
+[Part: AMSchoolTopWrapper]
+    Parts        : AMSchoolLogoPart, AMSchoolHeaderPart
+    Space Bottom : 1
+
+[Part: AMSchoolLogoPart]
+    Lines  : AMSchoolLogoLine1, AMSchoolLogoLine2, AMSchoolLogoLine3, AMSchoolLogoLine4, AMSchoolLogoLine5
+    Image  : SchoolLogoRes
+    Width  : 19% Screen
+    Height : 8% Screen
+
+[Line: AMSchoolLogoLine1]
+    Field : Simple Field
+    Local : Field : Simple Field : Set As : " "
+    Local : Field : Simple Field : Skip   : Yes
+
+[Line: AMSchoolLogoLine2]
+    Field : Simple Field
+    Local : Field : Simple Field : Set As : " "
+    Local : Field : Simple Field : Skip   : Yes
+
+[Line: AMSchoolLogoLine3]
+    Field : Simple Field
+    Local : Field : Simple Field : Set As : " "
+    Local : Field : Simple Field : Skip   : Yes
+
+[Line: AMSchoolLogoLine4]
+    Field : Simple Field
+    Local : Field : Simple Field : Set As : " "
+    Local : Field : Simple Field : Skip   : Yes
+
+[Line: AMSchoolLogoLine5]
+    Field : Simple Field
+    Local : Field : Simple Field : Set As : " "
+    Local : Field : Simple Field : Skip   : Yes
+
+[Part: AMSchoolHeaderPart]
+    Lines : AMSchoolTitleLine, AMSchoolLocationLine
+    Width : 84% Screen
+
+[Line: AMSchoolTitleLine]
+    Fields    : AMSchoolTitleField
+    Space Top : 1.5
+
+[Field: AMSchoolTitleField]
+    Use        : Name Field
+    Set As     : "AMUDHAM MATRIC. HR. SEC. SCHOOL"
+    Style      : AM Title Style
+    Width      : 100% Screen
+    Full Width : Yes
+    Align      : Centre
+    Skip       : Yes
+
+[Line: AMSchoolLocationLine]
+    Fields    : AMSchoolLocationField
+    Space Top : 0.5
+
+[Field: AMSchoolLocationField]
+    Use        : Name Field
+    Set As     : "Perungudi, Madurai - 22"
+    Style      : AM Sub Style
+    Color      : Grey
+    Width      : 100% Screen
+    Full Width : Yes
+    Align      : Centre
+    Skip       : Yes
+
+
+;; 5. REUSABLE FOOTER FOR SUB-PAGES
+[Part: AMSubFooterPart]
+    Lines : AMSubBackLine
+
+[Line: AMSubBackLine]
+    Field     : Name Field
+    Local     : Field : Name Field : Set As     : "Press ESC to return to Home Dashboard   |   Use Alt+1 / Alt+2 / Alt+3 / Alt+4 buttons on right to switch pages"
+    Local     : Field : Name Field : Style      : AM Sub Style
+    Local     : Field : Name Field : Color      : Grey
+    Local     : Field : Name Field : Align      : Centre
+    Local     : Field : Name Field : Full Width : Yes
+    Local     : Field : Name Field : Skip       : Yes
+    Space Top : 2
+
+
+;; ============================================================================
+;; PAGE 0: MAIN HOME DASHBOARD
+;; ============================================================================
+[Report: AMSchoolDashboard]
+    Form  : AMSchoolMainForm
+    Title : "AMUDHAM MATRIC. HR. SEC. SCHOOL"
+
+[Form: AMSchoolMainForm]
+    Parts  : AMSchoolTopWrapper, AMSchoolDashboardPart
+    Width  : 100% Screen
+    Height : 100% Screen
+    Button : Btn AM Student, Btn AM Staff, Btn AM Fees, Btn AM Reports
+
+[Part: AMSchoolDashboardPart]
+    Lines  : AMSchoolWelcomeLine, AMSchoolSectionLine, AMSchoolStudentLine, AMSchoolStaffLine, AMSchoolFeesLine, AMSchoolReportsLine, AMSchoolAccHeaderLine, AMSchoolDayBookLine, AMSchoolTrialBalanceLine, AMSchoolBalanceSheetLine, AMSchoolReceiptLine
+    Width  : 100% Screen
+
+[Line: AMSchoolWelcomeLine]
+    Fields       : AMSchoolWelcomeField
+    Space Bottom : 1
+
+[Field: AMSchoolWelcomeField]
+    Use    : Name Field
+    Set As : "WELCOME TO AMUDHAM SCHOOL MANAGEMENT"
+    Style  : AM Section Style
+    Color  : Green
+    Width  : 100% Screen
+    Align  : Centre
+    Skip   : Yes
+
+[Line: AMSchoolSectionLine]
+    Fields       : AMSchoolSectionField
+    Space Bottom : 0.5
+
+[Field: AMSchoolSectionField]
+    Use        : Name Field
+    Set As     : "SCHOOL DASHBOARD (PRESS ENTER OR CLICK TO OPEN PAGE)"
+    Style      : AM Section Style
+    Background : Light Grey
+    Width      : 100% Screen
+    Align      : Centre
+    Skip       : Yes
+
+[Line: AMSchoolStudentLine]
+    Fields       : AMSchoolStudentField
+    Space Bottom : 0.5
+
+[Field: AMSchoolStudentField]
+    Use        : Name Field
+    Set As     : "1. STUDENT MANAGEMENT"
+    Style      : AM Item Style
+    Color      : Blue
+    Background : Light Yellow
+    Width      : 100% Screen
+    Align      : Centre
+    Key        : Enter AM Student, Click AM Student
+
+[Line: AMSchoolStaffLine]
+    Fields       : AMSchoolStaffField
+    Space Bottom : 0.5
+
+[Field: AMSchoolStaffField]
+    Use        : Name Field
+    Set As     : "2. STAFF MANAGEMENT"
+    Style      : AM Item Style
+    Color      : Blue
+    Background : Light Yellow
+    Width      : 100% Screen
+    Align      : Centre
+    Key        : Enter AM Staff, Click AM Staff
+
+[Line: AMSchoolFeesLine]
+    Fields       : AMSchoolFeesField
+    Space Bottom : 0.5
+
+[Field: AMSchoolFeesField]
+    Use        : Name Field
+    Set As     : "3. FEES MANAGEMENT"
+    Style      : AM Item Style
+    Color      : Blue
+    Background : Light Yellow
+    Width      : 100% Screen
+    Align      : Centre
+    Key        : Enter AM Fees, Click AM Fees
+
+[Line: AMSchoolReportsLine]
+    Fields       : AMSchoolReportsField
+    Space Bottom : 1
+
+[Field: AMSchoolReportsField]
+    Use        : Name Field
+    Set As     : "4. SCHOOL REPORTS"
+    Style      : AM Item Style
+    Color      : Blue
+    Background : Light Yellow
+    Width      : 100% Screen
+    Align      : Centre
+    Key        : Enter AM Reports, Click AM Reports
+
+
+;; ACCOUNTING & FEE VOUCHER SHORTCUTS
+[Line: AMSchoolAccHeaderLine]
+    Fields       : AMSchoolAccHeaderField
+    Space Bottom : 0.5
+
+[Field: AMSchoolAccHeaderField]
+    Use        : Name Field
+    Set As     : "ACCOUNTING & FEE VOUCHER SHORTCUTS"
+    Style      : AM Section Style
+    Background : Light Grey
+    Width      : 100% Screen
+    Align      : Centre
+    Skip       : Yes
+
+[Line: AMSchoolDayBookLine]
+    Fields       : AMSchoolDayBookField
+    Space Bottom : 0.5
+
+[Field: AMSchoolDayBookField]
+    Use        : Name Field
+    Set As     : "DAY BOOK"
+    Style      : AM Item Style
+    Color      : Blue
+    Background : Light Yellow
+    Width      : 100% Screen
+    Align      : Centre
+    Key        : Enter DayBook Key, Click DayBook Key
+
+[Line: AMSchoolTrialBalanceLine]
+    Fields       : AMSchoolTrialBalanceField
+    Space Bottom : 0.5
+
+[Field: AMSchoolTrialBalanceField]
+    Use        : Name Field
+    Set As     : "TRIAL BALANCE"
+    Style      : AM Item Style
+    Color      : Blue
+    Background : Light Yellow
+    Width      : 100% Screen
+    Align      : Centre
+    Key        : Enter TB Key, Click TB Key
+
+[Line: AMSchoolBalanceSheetLine]
+    Fields       : AMSchoolBalanceSheetField
+    Space Bottom : 0.5
+
+[Field: AMSchoolBalanceSheetField]
+    Use        : Name Field
+    Set As     : "BALANCE SHEET"
+    Style      : AM Item Style
+    Color      : Blue
+    Background : Light Yellow
+    Width      : 100% Screen
+    Align      : Centre
+    Key        : Enter BS Key, Click BS Key
+
+[Line: AMSchoolReceiptLine]
+    Fields : AMSchoolReceiptField
+
+[Field: AMSchoolReceiptField]
+    Use        : Name Field
+    Set As     : "RECEIPT VOUCHER - FEES COLLECTION"
+    Style      : AM Item Style
+    Color      : Blue
+    Background : Light Yellow
+    Width      : 100% Screen
+    Align      : Centre
+    Key        : Enter Receipt Key, Click Receipt Key
+
+
+;; ============================================================================
+;; PAGE 1: STUDENT MANAGEMENT PAGE
+;; ============================================================================
+[Report: AMStudentReport]
+    Form  : AMStudentForm
+    Title : "AMUDHAM SCHOOL - STUDENT MANAGEMENT"
+
+[Form: AMStudentForm]
+    Parts  : AMSchoolTopWrapper, AMStudentTablePart, AMSubFooterPart
+    Width  : 100% Screen
+    Height : 100% Screen
+    Button : Btn AM Staff, Btn AM Fees, Btn AM Reports
+
+[Part: AMStudentTablePart]
+    Lines  : AMStuBanner, AMStuHeader, AMStuRow1, AMStuRow2, AMStuRow3, AMStuRow4, AMStuTotal
+    Border : Thin Box
+
+[Line: AMStuBanner]
+    Field  : Name Field
+    Border : Thin Bottom
+    Local  : Field : Name Field : Set As     : "STUDENT MANAGEMENT - CLASS-WISE STRENGTH (2026-2027)"
+    Local  : Field : Name Field : Style      : AM Section Style
+    Local  : Field : Name Field : Color      : Green
+    Local  : Field : Name Field : Align      : Centre
+    Local  : Field : Name Field : Full Width : Yes
+    Local  : Field : Name Field : Skip       : Yes
+
+[Line: AMStuHeader]
+    Fields : AMStuCol1, AMStuCol2, AMStuCol3, AMStuCol4, AMStuCol5
+    Border : Thin Bottom
+    Local  : Field : Default : Style      : AM Table Header
+    Local  : Field : Default : Background : Light Grey
+
+[Line: AMStuRow1]
+    Fields : AMStuCol1, AMStuCol2, AMStuCol3, AMStuCol4, AMStuCol5
+    Border : Thin Bottom
+    Local  : Field : AMStuCol1 : Set As : "Grade I - V (Primary)"
+    Local  : Field : AMStuCol2 : Set As : "A, B, C"
+    Local  : Field : AMStuCol3 : Set As : "420"
+    Local  : Field : AMStuCol4 : Set As : "Mrs. K. Meenakshi"
+    Local  : Field : AMStuCol5 : Set As : "Active"
+
+[Line: AMStuRow2]
+    Fields : AMStuCol1, AMStuCol2, AMStuCol3, AMStuCol4, AMStuCol5
+    Border : Thin Bottom
+    Local  : Field : AMStuCol1 : Set As : "Grade VI - VIII (Middle)"
+    Local  : Field : AMStuCol2 : Set As : "A, B, C"
+    Local  : Field : AMStuCol3 : Set As : "360"
+    Local  : Field : AMStuCol4 : Set As : "Mr. R. Senthil Kumar"
+    Local  : Field : AMStuCol5 : Set As : "Active"
+
+[Line: AMStuRow3]
+    Fields : AMStuCol1, AMStuCol2, AMStuCol3, AMStuCol4, AMStuCol5
+    Border : Thin Bottom
+    Local  : Field : AMStuCol1 : Set As : "Grade IX - X (High School)"
+    Local  : Field : AMStuCol2 : Set As : "A, B, C"
+    Local  : Field : AMStuCol3 : Set As : "260"
+    Local  : Field : AMStuCol4 : Set As : "Mrs. S. Priya"
+    Local  : Field : AMStuCol5 : Set As : "Board Batch"
+
+[Line: AMStuRow4]
+    Fields : AMStuCol1, AMStuCol2, AMStuCol3, AMStuCol4, AMStuCol5
+    Border : Thin Bottom
+    Local  : Field : AMStuCol1 : Set As : "Grade XI - XII (Higher Sec)"
+    Local  : Field : AMStuCol2 : Set As : "Bio, CS, Com"
+    Local  : Field : AMStuCol3 : Set As : "200"
+    Local  : Field : AMStuCol4 : Set As : "Mr. V. Karthikeyan"
+    Local  : Field : AMStuCol5 : Set As : "Board Batch"
+
+[Line: AMStuTotal]
+    Fields : AMStuCol1, AMStuCol2, AMStuCol3, AMStuCol4, AMStuCol5
+    Local  : Field : Default   : Style      : AM Table Header
+    Local  : Field : Default   : Background : Light Yellow
+    Local  : Field : AMStuCol1 : Set As     : "TOTAL ENROLLMENT"
+    Local  : Field : AMStuCol2 : Set As     : "12 Sections"
+    Local  : Field : AMStuCol3 : Set As     : "1,240"
+    Local  : Field : AMStuCol4 : Set As     : "-"
+    Local  : Field : AMStuCol5 : Set As     : "100% Verified"
+
+[Field: AMStuCol1]
+    Use    : Name Field
+    Set As : "Class / Wing"
+    Width  : 25% Screen
+    Align  : Centre
+    Border : Thin Right
+    Style  : AM Table Data
+    Skip   : Yes
+
+[Field: AMStuCol2]
+    Use    : Name Field
+    Set As : "Sections"
+    Width  : 15% Screen
+    Align  : Centre
+    Border : Thin Right
+    Style  : AM Table Data
+    Skip   : Yes
+
+[Field: AMStuCol3]
+    Use    : Name Field
+    Set As : "Total Students"
+    Width  : 15% Screen
+    Align  : Centre
+    Border : Thin Right
+    Style  : AM Table Data
+    Skip   : Yes
+
+[Field: AMStuCol4]
+    Use    : Name Field
+    Set As : "Wing Coordinator"
+    Width  : 25% Screen
+    Align  : Centre
+    Border : Thin Right
+    Style  : AM Table Data
+    Skip   : Yes
+
+[Field: AMStuCol5]
+    Use    : Name Field
+    Set As : "Status"
+    Width  : 20% Screen
+    Align  : Centre
+    Style  : AM Table Data
+    Skip   : Yes
+
+
+;; ============================================================================
+;; PAGE 2: STAFF MANAGEMENT PAGE
+;; ============================================================================
+[Report: AMStaffReport]
+    Form  : AMStaffForm
+    Title : "AMUDHAM SCHOOL - STAFF MANAGEMENT"
+
+[Form: AMStaffForm]
+    Parts  : AMSchoolTopWrapper, AMStaffTablePart, AMSubFooterPart
+    Width  : 100% Screen
+    Height : 100% Screen
+    Button : Btn AM Student, Btn AM Fees, Btn AM Reports
+
+[Part: AMStaffTablePart]
+    Lines  : AMStfBanner, AMStfHeader, AMStfRow1, AMStfRow2, AMStfRow3, AMStfRow4, AMStfTotal
+    Border : Thin Box
+
+[Line: AMStfBanner]
+    Field  : Name Field
+    Border : Thin Bottom
+    Local  : Field : Name Field : Set As     : "STAFF MANAGEMENT - DEPARTMENT DIRECTORY (2026-2027)"
+    Local  : Field : Name Field : Style      : AM Section Style
+    Local  : Field : Name Field : Color      : Green
+    Local  : Field : Name Field : Align      : Centre
+    Local  : Field : Name Field : Full Width : Yes
+    Local  : Field : Name Field : Skip       : Yes
+
+[Line: AMStfHeader]
+    Fields : AMStfCol1, AMStfCol2, AMStfCol3, AMStfCol4
+    Border : Thin Bottom
+    Local  : Field : Default : Style      : AM Table Header
+    Local  : Field : Default : Background : Light Grey
+
+[Line: AMStfRow1]
+    Fields : AMStfCol1, AMStfCol2, AMStfCol3, AMStfCol4
+    Border : Thin Bottom
+    Local  : Field : AMStfCol1 : Set As : "STF-01"
+    Local  : Field : AMStfCol2 : Set As : "Science & Mathematics"
+    Local  : Field : AMStfCol3 : Set As : "22"
+    Local  : Field : AMStfCol4 : Set As : "Dr. A. Sundaram (HOD)"
+
+[Line: AMStfRow2]
+    Fields : AMStfCol1, AMStfCol2, AMStfCol3, AMStfCol4
+    Border : Thin Bottom
+    Local  : Field : AMStfCol1 : Set As : "STF-02"
+    Local  : Field : AMStfCol2 : Set As : "Languages (Tamil & English)"
+    Local  : Field : AMStfCol3 : Set As : "18"
+    Local  : Field : AMStfCol4 : Set As : "Mrs. M. Kavitha (HOD)"
+
+[Line: AMStfRow3]
+    Fields : AMStfCol1, AMStfCol2, AMStfCol3, AMStfCol4
+    Border : Thin Bottom
+    Local  : Field : AMStfCol1 : Set As : "STF-03"
+    Local  : Field : AMStfCol2 : Set As : "Computer Science & Commerce"
+    Local  : Field : AMStfCol3 : Set As : "14"
+    Local  : Field : AMStfCol4 : Set As : "Mr. P. Vignesh (HOD)"
+
+[Line: AMStfRow4]
+    Fields : AMStfCol1, AMStfCol2, AMStfCol3, AMStfCol4
+    Border : Thin Bottom
+    Local  : Field : AMStfCol1 : Set As : "STF-04"
+    Local  : Field : AMStfCol2 : Set As : "Admin, Accounts & Transport"
+    Local  : Field : AMStfCol3 : Set As : "14"
+    Local  : Field : AMStfCol4 : Set As : "Mr. K. Balaji (Admin Officer)"
+
+[Line: AMStfTotal]
+    Fields : AMStfCol1, AMStfCol2, AMStfCol3, AMStfCol4
+    Local  : Field : Default   : Style      : AM Table Header
+    Local  : Field : Default   : Background : Light Yellow
+    Local  : Field : AMStfCol1 : Set As     : "TOTAL"
+    Local  : Field : AMStfCol2 : Set As     : "All Departments"
+    Local  : Field : AMStfCol3 : Set As     : "68 Staff"
+    Local  : Field : AMStfCol4 : Set As     : "Active Payroll"
+
+[Field: AMStfCol1]
+    Use    : Name Field
+    Set As : "Dept ID"
+    Width  : 15% Screen
+    Align  : Centre
+    Border : Thin Right
+    Style  : AM Table Data
+    Skip   : Yes
+
+[Field: AMStfCol2]
+    Use    : Name Field
+    Set As : "Department Name"
+    Width  : 35% Screen
+    Align  : Centre
+    Border : Thin Right
+    Style  : AM Table Data
+    Skip   : Yes
+
+[Field: AMStfCol3]
+    Use    : Name Field
+    Set As : "Staff Count"
+    Width  : 20% Screen
+    Align  : Centre
+    Border : Thin Right
+    Style  : AM Table Data
+    Skip   : Yes
+
+[Field: AMStfCol4]
+    Use    : Name Field
+    Set As : "Department Head"
+    Width  : 30% Screen
+    Align  : Centre
+    Style  : AM Table Data
+    Skip   : Yes
+
+
+;; ============================================================================
+;; PAGE 3: FEES MANAGEMENT PAGE
+;; ============================================================================
+[Report: AMFeesReport]
+    Form  : AMFeesForm
+    Title : "AMUDHAM SCHOOL - FEES MANAGEMENT"
+
+[Form: AMFeesForm]
+    Parts  : AMSchoolTopWrapper, AMFeesTablePart, AMSubFooterPart
+    Width  : 100% Screen
+    Height : 100% Screen
+    Button : Btn AM Student, Btn AM Staff, Btn AM Reports
+
+[Part: AMFeesTablePart]
+    Lines  : AMFeeBanner, AMFeeHeader, AMFeeRow1, AMFeeRow2, AMFeeRow3, AMFeeRow4, AMFeeRow5, AMFeeTotal
+    Border : Thin Box
+
+[Line: AMFeeBanner]
+    Field  : Name Field
+    Border : Thin Bottom
+    Local  : Field : Name Field : Set As     : "FEES MANAGEMENT - ANNUAL FEE REGISTER & BALANCE (IN INR)"
+    Local  : Field : Name Field : Style      : AM Section Style
+    Local  : Field : Name Field : Color      : Green
+    Local  : Field : Name Field : Align      : Centre
+    Local  : Field : Name Field : Full Width : Yes
+    Local  : Field : Name Field : Skip       : Yes
+
+[Line: AMFeeHeader]
+    Fields : AMFeeCol1, AMFeeCol2, AMFeeCol3, AMFeeCol4, AMFeeCol5, AMFeeCol6, AMFeeCol7
+    Border : Thin Bottom
+    Local  : Field : Default : Style      : AM Table Header
+    Local  : Field : Default : Background : Light Grey
+
+[Line: AMFeeRow1]
+    Fields : AMFeeCol1, AMFeeCol2, AMFeeCol3, AMFeeCol4, AMFeeCol5, AMFeeCol6, AMFeeCol7
+    Border : Thin Bottom
+    Local  : Field : AMFeeCol1 : Set As : "Grade I - V (Primary)"
+    Local  : Field : AMFeeCol2 : Set As : "18,000"
+    Local  : Field : AMFeeCol3 : Set As : "4,500"
+    Local  : Field : AMFeeCol4 : Set As : "2,500"
+    Local  : Field : AMFeeCol5 : Set As : "25,000"
+    Local  : Field : AMFeeCol6 : Set As : "22,500"
+    Local  : Field : AMFeeCol7 : Set As : "2,500"
+
+[Line: AMFeeRow2]
+    Fields : AMFeeCol1, AMFeeCol2, AMFeeCol3, AMFeeCol4, AMFeeCol5, AMFeeCol6, AMFeeCol7
+    Border : Thin Bottom
+    Local  : Field : AMFeeCol1 : Set As : "Grade VI - VIII (Middle)"
+    Local  : Field : AMFeeCol2 : Set As : "22,000"
+    Local  : Field : AMFeeCol3 : Set As : "5,500"
+    Local  : Field : AMFeeCol4 : Set As : "3,000"
+    Local  : Field : AMFeeCol5 : Set As : "30,500"
+    Local  : Field : AMFeeCol6 : Set As : "27,000"
+    Local  : Field : AMFeeCol7 : Set As : "3,500"
+
+[Line: AMFeeRow3]
+    Fields : AMFeeCol1, AMFeeCol2, AMFeeCol3, AMFeeCol4, AMFeeCol5, AMFeeCol6, AMFeeCol7
+    Border : Thin Bottom
+    Local  : Field : AMFeeCol1 : Set As : "Grade IX - X (High School)"
+    Local  : Field : AMFeeCol2 : Set As : "28,000"
+    Local  : Field : AMFeeCol3 : Set As : "7,000"
+    Local  : Field : AMFeeCol4 : Set As : "3,500"
+    Local  : Field : AMFeeCol5 : Set As : "38,500"
+    Local  : Field : AMFeeCol6 : Set As : "35,000"
+    Local  : Field : AMFeeCol7 : Set As : "3,500"
+
+[Line: AMFeeRow4]
+    Fields : AMFeeCol1, AMFeeCol2, AMFeeCol3, AMFeeCol4, AMFeeCol5, AMFeeCol6, AMFeeCol7
+    Border : Thin Bottom
+    Local  : Field : AMFeeCol1 : Set As : "Grade XI - XII (Science)"
+    Local  : Field : AMFeeCol2 : Set As : "35,000"
+    Local  : Field : AMFeeCol3 : Set As : "9,000"
+    Local  : Field : AMFeeCol4 : Set As : "4,000"
+    Local  : Field : AMFeeCol5 : Set As : "48,000"
+    Local  : Field : AMFeeCol6 : Set As : "42,000"
+    Local  : Field : AMFeeCol7 : Set As : "6,000"
+
+[Line: AMFeeRow5]
+    Fields : AMFeeCol1, AMFeeCol2, AMFeeCol3, AMFeeCol4, AMFeeCol5, AMFeeCol6, AMFeeCol7
+    Border : Thin Bottom
+    Local  : Field : AMFeeCol1 : Set As : "Grade XI - XII (Commerce)"
+    Local  : Field : AMFeeCol2 : Set As : "30,000"
+    Local  : Field : AMFeeCol3 : Set As : "7,500"
+    Local  : Field : AMFeeCol4 : Set As : "3,500"
+    Local  : Field : AMFeeCol5 : Set As : "41,000"
+    Local  : Field : AMFeeCol6 : Set As : "38,000"
+    Local  : Field : AMFeeCol7 : Set As : "3,000"
+
+[Line: AMFeeTotal]
+    Fields : AMFeeCol1, AMFeeCol2, AMFeeCol3, AMFeeCol4, AMFeeCol5, AMFeeCol6, AMFeeCol7
+    Local  : Field : Default   : Style      : AM Table Header
+    Local  : Field : Default   : Background : Light Yellow
+    Local  : Field : AMFeeCol1 : Set As     : "TOTAL FEE SCHEDULE"
+    Local  : Field : AMFeeCol2 : Set As     : "1,33,000"
+    Local  : Field : AMFeeCol3 : Set As     : "33,500"
+    Local  : Field : AMFeeCol4 : Set As     : "16,500"
+    Local  : Field : AMFeeCol5 : Set As     : "1,83,000"
+    Local  : Field : AMFeeCol6 : Set As     : "1,64,500"
+    Local  : Field : AMFeeCol7 : Set As     : "18,500"
+
+[Field: AMFeeCol1]
+    Use    : Name Field
+    Set As : "Class / Stream"
+    Width  : 22% Screen
+    Align  : Centre
+    Border : Thin Right
+    Style  : AM Table Data
+    Skip   : Yes
+
+[Field: AMFeeCol2]
+    Use    : Name Field
+    Set As : "Tuition Fee"
+    Width  : 13% Screen
+    Align  : Centre
+    Border : Thin Right
+    Style  : AM Table Data
+    Skip   : Yes
+
+[Field: AMFeeCol3]
+    Use    : Name Field
+    Set As : "Lab / Term Fee"
+    Width  : 13% Screen
+    Align  : Centre
+    Border : Thin Right
+    Style  : AM Table Data
+    Skip   : Yes
+
+[Field: AMFeeCol4]
+    Use    : Name Field
+    Set As : "Transport Fee"
+    Width  : 13% Screen
+    Align  : Centre
+    Border : Thin Right
+    Style  : AM Table Data
+    Skip   : Yes
+
+[Field: AMFeeCol5]
+    Use    : Name Field
+    Set As : "Annual Total"
+    Width  : 13% Screen
+    Align  : Centre
+    Border : Thin Right
+    Style  : AM Table Data
+    Skip   : Yes
+
+[Field: AMFeeCol6]
+    Use    : Name Field
+    Set As : "Paid (Term 1 & 2)"
+    Width  : 13% Screen
+    Align  : Centre
+    Border : Thin Right
+    Style  : AM Table Data
+    Color  : Green
+    Skip   : Yes
+
+[Field: AMFeeCol7]
+    Use    : Name Field
+    Set As : "Pending Balance"
+    Width  : 13% Screen
+    Align  : Centre
+    Style  : AM Table Data
+    Color  : Red
+    Skip   : Yes
+
+
+;; ============================================================================
+;; PAGE 4: SCHOOL REPORTS PAGE
+;; ============================================================================
+[Report: AMReportsPage]
+    Form  : AMReportsForm
+    Title : "AMUDHAM SCHOOL - ACADEMIC & ATTENDANCE REPORTS"
+
+[Form: AMReportsForm]
+    Parts  : AMSchoolTopWrapper, AMRepTablePart, AMSubFooterPart
+    Width  : 100% Screen
+    Height : 100% Screen
+    Button : Btn AM Student, Btn AM Staff, Btn AM Fees
+
+[Part: AMRepTablePart]
+    Lines  : AMRepBanner, AMRepHeader, AMRepRow1, AMRepRow2, AMRepRow3, AMRepRow4, AMRepTotal
+    Border : Thin Box
+
+[Line: AMRepBanner]
+    Field  : Name Field
+    Border : Thin Bottom
+    Local  : Field : Name Field : Set As     : "SCHOOL REPORTS - ATTENDANCE & EXAM PERFORMANCE SUMMARY"
+    Local  : Field : Name Field : Style      : AM Section Style
+    Local  : Field : Name Field : Color      : Green
+    Local  : Field : Name Field : Align      : Centre
+    Local  : Field : Name Field : Full Width : Yes
+    Local  : Field : Name Field : Skip       : Yes
+
+[Line: AMRepHeader]
+    Fields : AMRepCol1, AMRepCol2, AMRepCol3, AMRepCol4
+    Border : Thin Bottom
+    Local  : Field : Default : Style      : AM Table Header
+    Local  : Field : Default : Background : Light Grey
+
+[Line: AMRepRow1]
+    Fields : AMRepCol1, AMRepCol2, AMRepCol3, AMRepCol4
+    Border : Thin Bottom
+    Local  : Field : AMRepCol1 : Set As : "Monthly Student Attendance"
+    Local  : Field : AMRepCol2 : Set As : "96.4%"
+    Local  : Field : AMRepCol3 : Set As : "1,195 / 1,240 Present"
+    Local  : Field : AMRepCol4 : Set As : "Above Target"
+
+[Line: AMRepRow2]
+    Fields : AMRepCol1, AMRepCol2, AMRepCol3, AMRepCol4
+    Border : Thin Bottom
+    Local  : Field : AMRepCol1 : Set As : "Mid-Term Exam Pass Percentage"
+    Local  : Field : AMRepCol2 : Set As : "98.2%"
+    Local  : Field : AMRepCol3 : Set As : "Grades I - XII"
+    Local  : Field : AMRepCol4 : Set As : "Distinction: 410"
+
+[Line: AMRepRow3]
+    Fields : AMRepCol1, AMRepCol2, AMRepCol3, AMRepCol4
+    Border : Thin Bottom
+    Local  : Field : AMRepCol1 : Set As : "Fee Collection Efficiency"
+    Local  : Field : AMRepCol2 : Set As : "89.9%"
+    Local  : Field : AMRepCol3 : Set As : "Rs. 1,64,500 / 1,83,000"
+    Local  : Field : AMRepCol4 : Set As : "Term 3 Due 15-Jan"
+
+[Line: AMRepRow4]
+    Fields : AMRepCol1, AMRepCol2, AMRepCol3, AMRepCol4
+    Border : Thin Bottom
+    Local  : Field : AMRepCol1 : Set As : "Transport & Bus Route Coverage"
+    Local  : Field : AMRepCol2 : Set As : "100%"
+    Local  : Field : AMRepCol3 : Set As : "14 Buses Active"
+    Local  : Field : AMRepCol4 : Set As : "All Routes On-Time"
+
+[Line: AMRepTotal]
+    Fields : AMRepCol1, AMRepCol2, AMRepCol3, AMRepCol4
+    Local  : Field : Default   : Style      : AM Table Header
+    Local  : Field : Default   : Background : Light Yellow
+    Local  : Field : AMRepCol1 : Set As     : "OVERALL SCHOOL RATING"
+    Local  : Field : AMRepCol2 : Set As     : "A+ Grade"
+    Local  : Field : AMRepCol3 : Set As     : "Academic Year 2026-27"
+    Local  : Field : AMRepCol4 : Set As     : "Principal Verified"
+
+[Field: AMRepCol1]
+    Use    : Name Field
+    Set As : "Report Category"
+    Width  : 30% Screen
+    Align  : Centre
+    Border : Thin Right
+    Style  : AM Table Data
+    Skip   : Yes
+
+[Field: AMRepCol2]
+    Use    : Name Field
+    Set As : "Metric / Score"
+    Width  : 20% Screen
+    Align  : Centre
+    Border : Thin Right
+    Style  : AM Table Data
+    Skip   : Yes
+
+[Field: AMRepCol3]
+    Use    : Name Field
+    Set As : "Details"
+    Width  : 30% Screen
+    Align  : Centre
+    Border : Thin Right
+    Style  : AM Table Data
+    Skip   : Yes
+
+[Field: AMRepCol4]
+    Use    : Name Field
+    Set As : "Remarks"
+    Width  : 20% Screen
+    Align  : Centre
+    Style  : AM Table Data
+    Skip   : Yes
+
+
+;; ============================================================================
+;; NAVIGATION KEYS & TOOLBAR BUTTONS FOR ALL PAGES
+;; ============================================================================
+[Key: Enter AM Student]
+    Key    : Enter
+    Action : Display : AMStudentReport
+
+[Key: Click AM Student]
+    Key    : Left Click
+    Action : Display : AMStudentReport
+
+[Key: Enter AM Staff]
+    Key    : Enter
+    Action : Display : AMStaffReport
+
+[Key: Click AM Staff]
+    Key    : Left Click
+    Action : Display : AMStaffReport
+
+[Key: Enter AM Fees]
+    Key    : Enter
+    Action : Display : AMFeesReport
+
+[Key: Click AM Fees]
+    Key    : Left Click
+    Action : Display : AMFeesReport
+
+[Key: Enter AM Reports]
+    Key    : Enter
+    Action : Display : AMReportsPage
+
+[Key: Click AM Reports]
+    Key    : Left Click
+    Action : Display : AMReportsPage
+
+[Button: Btn AM Student]
+    Title  : "Student Page"
+    Key    : Alt + 1
+    Action : Display : AMStudentReport
+
+[Button: Btn AM Staff]
+    Title  : "Staff Page"
+    Key    : Alt + 2
+    Action : Display : AMStaffReport
+
+[Button: Btn AM Fees]
+    Title  : "Fees Page"
+    Key    : Alt + 3
+    Action : Display : AMFeesReport
+
+[Button: Btn AM Reports]
+    Title  : "Reports Page"
+    Key    : Alt + 4
+    Action : Display : AMReportsPage
+
+[Key: Enter DayBook Key]
+    Key    : Enter
+    Action : Display : Day Book
+
+[Key: Click DayBook Key]
+    Key    : Left Click
+    Action : Display : Day Book
+
+[Key: Enter TB Key]
+    Key    : Enter
+    Action : Display : Trial Balance
+
+[Key: Click TB Key]
+    Key    : Left Click
+    Action : Display : Trial Balance
+
+[Key: Enter BS Key]
+    Key    : Enter
+    Action : Display : Balance Sheet
+
+[Key: Click BS Key]
+    Key    : Left Click
+    Action : Display : Balance Sheet
+
+[Key: Enter Receipt Key]
+    Key    : Enter
+    Action : Create : Accounting Voucher
+
+[Key: Click Receipt Key]
+    Key    : Left Click
+    Action : Create : Accounting Voucher
+
+;; ============================================================================
+;; END OF MULTI-PAGE AMUDHAM SCHOOL PORTAL
+;; ============================================================================
